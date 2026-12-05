@@ -1,0 +1,13 @@
+{
+  "name": "mj-gamestore-app",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix frontend install",
+    "dev": "concurrently -n FRONT,BACK -c magenta,cyan \"npm run dev:front\" \"npm run dev:back\"",
+    "dev:front": "npm --prefix frontend run dev",
+    "dev:back": "cd backend && venv\\Scripts\\python -m uvicorn main:app --reload"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
