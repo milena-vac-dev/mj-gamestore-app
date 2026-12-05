@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+
+/* Paleta de morados. Para cambiar los colores de toda la app, edita solo estas variables. */
+:root {
+  --bg: #2d283e;
+  --bg-dark: #241f35;
+  --surface: #3a3450;
+  --border: #564f6f;
+  --field: #4c495d;
+  --text: #d1d7e0;
+  --muted: #a9a3c0;
+  --accent: #802bb1;
+  --accent-text: #c79be8;
+  --accent-soft: #e4c9f5;
+  --danger: #ff8a7a;
+  --danger-text: #ffb4a8;
+
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+a:hover {
+  color: #fff;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: #fff;
+  font-family: 'Space Grotesk', Inter, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
