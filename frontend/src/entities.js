@@ -1,16 +1,13 @@
-// AQUÍ se define cada tabla de la base de datos.
-// Si la base de datos cambia (otro nombre de columna, un campo nuevo, etc.)
-// solo hay que editar esta lista: la tabla y el formulario se arman solos.
-//
-//  key        nombre en la URL (/admin/games) y en los datos de ejemplo
-//  endpoint   ruta del backend (cuando VITE_USE_MOCK=false)
-//  idField    columna que identifica cada registro
-//  titleField columna que se muestra al confirmar un borrado
-//  columns    columnas de la tabla. format: 'money' | 'status' (opcional)
-//  fields     campos del formulario. type: text | email | number | date | select | textarea
-//             reglas opcionales: required, min, max, maxLength, options
-
-const genreOptions = ['RPG', 'Acción', 'Aventura', 'Estrategia', 'Simulación', 'Carreras', 'Terror']
+const genreOptions = [
+  'Acción y Aventura',
+  'RPG',
+  'Disparos (FPS)',
+  'Deportes y Carreras',
+  'Terror y Supervivencia',
+  'Estrategia',
+  'Indie',
+  'Mundo Abierto',
+]
 
 export const entities = {
   games: {
@@ -25,16 +22,22 @@ export const entities = {
       { name: 'id', label: 'ID' },
       { name: 'title', label: 'Título' },
       { name: 'genre', label: 'Género' },
+      { name: 'developer', label: 'Desarrollador' },
       { name: 'price', label: 'Precio', format: 'money' },
-      { name: 'status', label: 'Estado', format: 'status' },
+      { name: 'discount', label: 'Desc. (%)' },
+      { name: 'rating', label: 'Calif.' },
+      { name: 'game_mode', label: 'Modo' },
+      { name: 'release_date', label: 'Lanzamiento' },
     ],
     fields: [
       { name: 'title', label: 'Título', type: 'text', required: true, maxLength: 100 },
       { name: 'genre', label: 'Género', type: 'select', required: true, options: genreOptions },
-      { name: 'price', label: 'Precio (USD)', type: 'number', required: true, min: 0.01, step: '0.01' },
+      { name: 'developer', label: 'Desarrollador', type: 'text', required: true, maxLength: 80 },
+      { name: 'price', label: 'Precio (USD)', type: 'number', required: true, min: 0, step: '0.01' },
+      { name: 'discount', label: 'Descuento (%)', type: 'number', required: true, min: 0, max: 100, step: '1' },
+      { name: 'rating', label: 'Calificación promedio (0 - 5)', type: 'number', required: true, min: 0, max: 5, step: '0.01' },
+      { name: 'game_mode', label: 'Modo de juego', type: 'select', required: true, options: ['Un jugador', 'Multijugador', 'Cooperativo'] },
       { name: 'release_date', label: 'Fecha de lanzamiento', type: 'date', required: true },
-      { name: 'status', label: 'Estado', type: 'select', required: true, options: ['Activo', 'Agotado'] },
-      { name: 'description', label: 'Descripción', type: 'textarea', maxLength: 300 },
     ],
   },
 
@@ -48,16 +51,20 @@ export const entities = {
     titleField: 'name',
     columns: [
       { name: 'id', label: 'ID' },
-      { name: 'name', label: 'Nombre' },
+      { name: 'name', label: 'Usuario' },
       { name: 'email', label: 'Correo' },
       { name: 'country', label: 'País' },
+      { name: 'age', label: 'Edad' },
+      { name: 'favorite_genre', label: 'Género preferido' },
       { name: 'created_at', label: 'Registro' },
     ],
     fields: [
-      { name: 'name', label: 'Nombre', type: 'text', required: true, maxLength: 80 },
-      { name: 'email', label: 'Correo', type: 'email', required: true, maxLength: 120 },
-      { name: 'country', label: 'País', type: 'text', maxLength: 60 },
-      { name: 'created_at', label: 'Fecha de registro', type: 'date', required: true },
+      { name: 'name', label: 'Nombre de usuario', type: 'text', required: true, maxLength: 50 },
+      { name: 'email', label: 'Correo electrónico', type: 'email', required: true, maxLength: 100 },
+      { name: 'password', label: 'Contraseña', type: 'text', required: true, maxLength: 100 },
+      { name: 'country', label: 'País', type: 'text', required: true, maxLength: 50 },
+      { name: 'age', label: 'Edad', type: 'number', required: true, min: 10, max: 100, step: '1' },
+      { name: 'favorite_genre', label: 'Género preferido', type: 'select', required: true, options: genreOptions },
     ],
   },
 
@@ -73,14 +80,15 @@ export const entities = {
       { name: 'id', label: 'ID' },
       { name: 'user_id', label: 'Usuario' },
       { name: 'game_id', label: 'Juego' },
-      { name: 'price', label: 'Precio', format: 'money' },
+      { name: 'payment_method', label: 'Método de pago' },
+      { name: 'price', label: 'Total pagado', format: 'money' },
       { name: 'date', label: 'Fecha' },
     ],
     fields: [
-      { name: 'user_id', label: 'ID de usuario', type: 'number', required: true, min: 1, step: '1' },
-      { name: 'game_id', label: 'ID de videojuego', type: 'number', required: true, min: 1, step: '1' },
-      { name: 'price', label: 'Precio (USD)', type: 'number', required: true, min: 0.01, step: '0.01' },
-      { name: 'date', label: 'Fecha', type: 'date', required: true },
+      { name: 'user_id', label: 'Usuario (escribe nombre o ID)', type: 'autocomplete', required: true, optionsEndpoint: '/api/options/users' },
+      { name: 'game_id', label: 'Videojuego (escribe título o ID)', type: 'autocomplete', required: true, optionsEndpoint: '/api/options/games' },
+      { name: 'payment_method', label: 'Método de pago', type: 'select', required: true, options: ['Tarjeta Crédito', 'Tarjeta Débito', 'PayPal', 'Saldo Cartera'] },
+      { name: 'price', label: 'Total pagado (USD)', type: 'number', required: true, min: 0, step: '0.01', readOnly: true },
     ],
   },
 
@@ -95,7 +103,11 @@ export const entities = {
     columns: [
       { name: 'id', label: 'ID' },
       { name: 'name', label: 'Nombre' },
+      { name: 'description', label: 'Descripción' },
     ],
-    fields: [{ name: 'name', label: 'Nombre', type: 'text', required: true, maxLength: 50 }],
+    fields: [
+      { name: 'name', label: 'Nombre del género', type: 'text', required: true, maxLength: 40 },
+      { name: 'description', label: 'Descripción', type: 'textarea', required: true, maxLength: 150 },
+    ],
   },
 }
