@@ -10,6 +10,7 @@ const shop = [
 
 // Menú lateral del panel de administración (las tablas salen de entities.js)
 export const adminNav = [
+{ section: 'Principal' },
   dashboard,
   ...shop,
   { section: 'Base de datos' },
