@@ -1,20 +1,24 @@
 import hashlib
 import json
-from pathlib import Path
-from ml.modelo_apriori import entrenar_y_evaluar_apriori
 from contextlib import contextmanager
 from datetime import datetime
+from pathlib import Path
 from typing import Literal, Optional, Union
+
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
+
 from database import get_connection
+from ml.modelo_apriori import entrenar_y_evaluar_apriori
+from ml.modelo_kmeans import ejecutar_segmentacion
 
 ORIGENES = ["http://localhost:5173", "http://127.0.0.1:5173"]
 PATRON_FECHA = r"^\d{4}-\d{2}-\d{2}$"
 PATRON_CORREO = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+RUTA_APRIORI_JSON = Path(__file__).resolve().parent / "ml" / "salida" / "resultados_apriori.json"
 
 app = FastAPI(title="MJ GameStore API")
 
@@ -401,7 +405,6 @@ def update_user(user_id: int, payload: UserIn):
 def delete_user(user_id: int):
     with conexion() as conn:
         with conn.cursor() as cur:
-            # El esquema borra en cascada compras e interacciones; aquí se evita borrarlas por accidente.
             cur.execute("""
                 SELECT (SELECT COUNT(*) FROM compras WHERE id_usuario = %s)
                      + (SELECT COUNT(*) FROM interacciones_navegacion WHERE id_usuario = %s) AS n
@@ -642,6 +645,31 @@ def get_game_options():
             return cur.fetchall()
 
 
+# -------------------- MINERÍA DE DATOS: K-MEANS --------------------
+@app.get("/api/ml/segmentacion-usuarios")
+def get_segmentacion_usuarios(k: Optional[int] = None):
+    return ejecutar_segmentacion(k_fijo=k)
+
+
+# -------------------- MINERÍA DE DATOS: APRIORI --------------------
+@app.get("/api/ml/apriori")
+def get_resultados_apriori():
+    """Devuelve los resultados del modelo Apriori (o lo entrena si aún no existe el archivo)."""
+    if not RUTA_APRIORI_JSON.exists():
+        return entrenar_y_evaluar_apriori()
+    with open(RUTA_APRIORI_JSON, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+@app.post("/api/ml/apriori/reentrenar")
+def reentrenar_apriori():
+    """Re-ejecuta el entrenamiento y validación Train/Test de Apriori con los datos actuales de MySQL."""
+    try:
+        return entrenar_y_evaluar_apriori()
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"No se pudo re-entrenar Apriori: {str(e)}")
+
+
 # -------------------- TIENDA Y DASHBOARD --------------------
 @app.get("/api/recommendations")
 def get_recommendations():
@@ -743,26 +771,7 @@ def get_recommendations():
         "items": items,
     }
 
-RUTA_APRIORI_JSON = Path(__file__).resolve().parent / "ml" / "salida" / "resultados_apriori.json"
 
-
-@app.get("/api/ml/apriori")
-def get_resultados_apriori():
-    """Devuelve los resultados del modelo Apriori (o lo entrena si aún no existe el archivo)."""
-    if not RUTA_APRIORI_JSON.exists():
-        return entrenar_y_evaluar_apriori()
-    with open(RUTA_APRIORI_JSON, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-@app.post("/api/ml/apriori/reentrenar")
-def reentrenar_apriori():
-    """Re-ejecuta el entrenamiento y validación Train/Test de Apriori con los datos actuales de MySQL."""
-    try:
-        return entrenar_y_evaluar_apriori()
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"No se pudo re-entrenar Apriori: {str(e)}")
-    
 @app.get("/api/dashboard")
 def get_dashboard(genre: Optional[str] = None, from_date: Optional[str] = None, to_date: Optional[str] = None):
     return {}
