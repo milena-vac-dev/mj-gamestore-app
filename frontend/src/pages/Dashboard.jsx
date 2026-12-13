@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getDashboard } from '../api/analytics'
 import { Panel, BarList } from '../components/Panel'
+import PanelKMeans from '../components/PanelKMeans'
 import { money, show } from '../utils'
 
 // Indicadores. "key" es el nombre del dato dentro de data.kpis (ver src/api/analytics.js)
@@ -103,7 +104,10 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <div className="dash-grid">
+      {/* Bloque K-Means: Segmentación de Usuarios (Agrupamiento No Supervisado) */}
+      <PanelKMeans />
+
+      <div className="dash-grid" style={{ marginTop: '16px' }}>
         {BARS.map((b) => (
           <Panel
             key={b.key}
