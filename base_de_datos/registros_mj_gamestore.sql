@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1:3306
--- Tiempo de generación: 06-12-2026 a las 19:15:00
+-- Tiempo de generación: 13-12-2026 a las 21:50:07
 -- Versión del servidor: 9.1.0
 -- Versión de PHP: 8.3.14
 
@@ -233,7 +233,8 @@ INSERT INTO `compras` (`id_compra`, `id_usuario`, `fecha_compra`, `metodo_pago`,
 (208, 11, '2026-11-12 15:32:00', 'Tarjeta Crédito', 20.00),
 (209, 1, '2026-11-14 17:31:00', 'Tarjeta Crédito', 53.98),
 (210, 79, '2026-11-16 15:25:00', 'PayPal', 68.99),
-(211, 13, '2026-11-20 22:29:00', 'Saldo Cartera', 34.99);
+(211, 13, '2026-11-20 22:29:00', 'Saldo Cartera', 34.99),
+(212, 101, '2026-12-06 17:01:52', 'Tarjeta Débito', 0.00);
 
 --
 -- Volcado de datos para la tabla `detalle_compras`
@@ -561,7 +562,8 @@ INSERT INTO `detalle_compras` (`id_detalle`, `id_compra`, `id_juego`, `precio_un
 (337, 210, 15, 20.00),
 (338, 210, 19, 48.99),
 (339, 211, 9, 34.99),
-(340, 211, 5, 0.00);
+(340, 211, 5, 0.00),
+(341, 212, 31, 0.00);
 
 --
 -- Volcado de datos para la tabla `generos`
@@ -1029,7 +1031,8 @@ INSERT INTO `usuarios` (`id_usuario`, `nombre_usuario`, `email`, `password_hash`
 (97, 'maria_master97', 'maria_master97@gmail.com', '$2b$10$hashSimuladoBcryptParaMJGameStore097', 'Ecuador', 23, 'Disparos (FPS)', '2025-05-21 01:03:00'),
 (98, 'milena_dev98', 'milena_dev98@gmail.com', '$2b$10$hashSimuladoBcryptParaMJGameStore098', 'México', 33, 'RPG', '2025-01-07 18:18:00'),
 (99, 'pedro_play99', 'pedro_play99@gmail.com', '$2b$10$hashSimuladoBcryptParaMJGameStore099', 'Ecuador', 19, 'Terror y Supervivencia', '2025-09-02 03:52:00'),
-(100, 'kevin_pro100', 'kevin_pro100@gmail.com', '$2b$10$hashSimuladoBcryptParaMJGameStore100', 'Perú', 15, 'Disparos (FPS)', '2025-03-18 18:19:00');
+(100, 'kevin_pro100', 'kevin_pro100@gmail.com', '$2b$10$hashSimuladoBcryptParaMJGameStore100', 'Perú', 15, 'Disparos (FPS)', '2025-03-18 18:19:00'),
+(101, 'lunaNoa05', 'lunacami05@gmail.com', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', 'Argentina', 21, 'Acción y Aventura', '2026-12-06 17:01:20');
 
 --
 -- Volcado de datos para la tabla `videojuegos`
@@ -1065,7 +1068,8 @@ INSERT INTO `videojuegos` (`id_juego`, `titulo`, `id_genero`, `desarrollador`, `
 (27, 'Apex Legends', 3, 'Respawn Entertainment', 0.00, 0, 4.30, 'Multijugador', '2020-11-04'),
 (28, 'Phasmophobia', 5, 'Kinetic Games', 19.99, 25, 4.80, 'Cooperativo', '2020-09-18'),
 (29, 'Rocket League', 4, 'Psyonix', 0.00, 0, 4.60, 'Multijugador', '2015-07-07'),
-(30, 'Hades', 7, 'Supergiant Games', 24.99, 60, 4.90, 'Un jugador', '2020-09-17');
+(30, 'Hades', 7, 'Supergiant Games', 24.99, 60, 4.90, 'Un jugador', '2020-09-17'),
+(31, 'Los SIMS 4', 6, 'Electronic Arts', 0.00, 0, 4.10, 'Un jugador', '2014-09-02');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
