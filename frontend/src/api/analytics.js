@@ -1,10 +1,11 @@
 import { request } from './client'
 
-// Forma esperada: { reasons: ['texto'], items: [{ id, title, genre, price, match }] }
+// Tienda: recomendaciones activas
 export const getRecommendations = () => request('/api/recommendations')
 
-// Dashboard: un objeto vacío {} muestra los paneles vacíos.
-export const getDashboard = (filters = {}) => {
-  const query = new URLSearchParams(filters).toString()
-  return request(`/api/dashboard?${query}`)
-}
+// Modelo 1 (Apriori): obtener reglas y métricas, o re-entrenar en vivo
+export const getApriori = () => request('/api/ml/apriori')
+export const retrainApriori = () => request('/api/ml/apriori/reentrenar', { method: 'POST' })
+
+// Modelo 2 (K-Means - Compañero): descomentar cuando cree su endpoint
+// export const getKMeans = () => request('/api/ml/kmeans')

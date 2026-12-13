@@ -1,4 +1,7 @@
 import hashlib
+import json
+from pathlib import Path
+from ml.modelo_apriori import entrenar_y_evaluar_apriori
 from contextlib import contextmanager
 from datetime import datetime
 from typing import Literal, Optional, Union
@@ -642,37 +645,124 @@ def get_game_options():
 # -------------------- TIENDA Y DASHBOARD --------------------
 @app.get("/api/recommendations")
 def get_recommendations():
+    """Alimenta la sección 'Para ti' de la tienda usando las reglas descubiertas por Apriori."""
+    if not RUTA_APRIORI_JSON.exists():
+        datos_apriori = entrenar_y_evaluar_apriori()
+    else:
+        with open(RUTA_APRIORI_JSON, "r", encoding="utf-8") as f:
+            datos_apriori = json.load(f)
+
+    reglas = datos_apriori.get("reglas", [])
+    match_por_juego = {}
+    razones = []
+
+    for r in reglas:
+        razones.append(
+            f"{' + '.join(r['antecedentes'])} → {' + '.join(r['consecuentes'])} (Lift {r['lift_train']}x)"
+        )
+        prob_pct = round(r["confianza_train"] * 100)
+        for gid in r["consecuentes_ids"]:
+            if gid not in match_por_juego or prob_pct > match_por_juego[gid]:
+                match_por_juego[gid] = prob_pct
+
+    ids_apriori = list(match_por_juego.keys())
+    items = []
+
     with conexion() as conn:
         with conn.cursor() as cur:
-            cur.execute("""
-                SELECT
-                    v.id_juego AS id,
-                    v.titulo AS title,
-                    g.nombre_genero AS genre,
-                    CAST(v.precio AS DOUBLE) AS price,
-                    v.calificacion_promedio
-                FROM videojuegos v
-                INNER JOIN generos g ON v.id_genero = g.id_genero
-                ORDER BY v.calificacion_promedio DESC
-                LIMIT 6
-            """)
-            top = cur.fetchall()
+            if ids_apriori:
+                placeholders = ", ".join(["%s"] * len(ids_apriori))
+                cur.execute(
+                    f"""
+                    SELECT
+                        v.id_juego AS id,
+                        v.titulo AS title,
+                        g.nombre_genero AS genre,
+                        CAST(ROUND(v.precio * (1 - v.descuento_porcentaje / 100.0), 2) AS DOUBLE) AS price
+                    FROM videojuegos v
+                    INNER JOIN generos g ON v.id_genero = g.id_genero
+                    WHERE v.id_juego IN ({placeholders})
+                    """,
+                    ids_apriori,
+                )
+                filas_por_id = {fila["id"]: fila for fila in cur.fetchall()}
+                for gid in ids_apriori:
+                    if gid in filas_por_id:
+                        juego = filas_por_id[gid]
+                        juego["match"] = match_por_juego[gid]
+                        items.append(juego)
+
+            # Completa hasta 6 tarjetas con los mejor calificados si hay menos de 6 consecuentes únicos
+            faltantes = 6 - len(items)
+            if faltantes > 0:
+                if ids_apriori:
+                    placeholders = ", ".join(["%s"] * len(ids_apriori))
+                    cur.execute(
+                        f"""
+                        SELECT
+                            v.id_juego AS id,
+                            v.titulo AS title,
+                            g.nombre_genero AS genre,
+                            CAST(ROUND(v.precio * (1 - v.descuento_porcentaje / 100.0), 2) AS DOUBLE) AS price,
+                            v.calificacion_promedio
+                        FROM videojuegos v
+                        INNER JOIN generos g ON v.id_genero = g.id_genero
+                        WHERE v.id_juego NOT IN ({placeholders})
+                        ORDER BY v.calificacion_promedio DESC
+                        LIMIT %s
+                        """,
+                        (*ids_apriori, faltantes),
+                    )
+                else:
+                    cur.execute(
+                        """
+                        SELECT
+                            v.id_juego AS id,
+                            v.titulo AS title,
+                            g.nombre_genero AS genre,
+                            CAST(ROUND(v.precio * (1 - v.descuento_porcentaje / 100.0), 2) AS DOUBLE) AS price,
+                            v.calificacion_promedio
+                        FROM videojuegos v
+                        INNER JOIN generos g ON v.id_genero = g.id_genero
+                        ORDER BY v.calificacion_promedio DESC
+                        LIMIT %s
+                        """,
+                        (faltantes,),
+                    )
+                for r in cur.fetchall():
+                    items.append({
+                        "id": r["id"],
+                        "title": r["title"],
+                        "genre": r["genre"],
+                        "price": r["price"],
+                        "match": int(r["calificacion_promedio"] * 18),
+                    })
 
     return {
-        "reasons": ["Catálogo activo de MJ GameStore"],
-        "items": [
-            {
-                "id": r["id"],
-                "title": r["title"],
-                "genre": r["genre"],
-                "price": r["price"],
-                "match": int(r["calificacion_promedio"] * 19),
-            }
-            for r in top
-        ],
+        "reasons": razones[:4] if razones else ["Catálogo activo de MJ GameStore"],
+        "items": items,
     }
 
+RUTA_APRIORI_JSON = Path(__file__).resolve().parent / "ml" / "salida" / "resultados_apriori.json"
 
+
+@app.get("/api/ml/apriori")
+def get_resultados_apriori():
+    """Devuelve los resultados del modelo Apriori (o lo entrena si aún no existe el archivo)."""
+    if not RUTA_APRIORI_JSON.exists():
+        return entrenar_y_evaluar_apriori()
+    with open(RUTA_APRIORI_JSON, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+@app.post("/api/ml/apriori/reentrenar")
+def reentrenar_apriori():
+    """Re-ejecuta el entrenamiento y validación Train/Test de Apriori con los datos actuales de MySQL."""
+    try:
+        return entrenar_y_evaluar_apriori()
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"No se pudo re-entrenar Apriori: {str(e)}")
+    
 @app.get("/api/dashboard")
 def get_dashboard(genre: Optional[str] = None, from_date: Optional[str] = None, to_date: Optional[str] = None):
     return {}

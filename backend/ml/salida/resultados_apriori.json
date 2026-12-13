@@ -1,0 +1,316 @@
+{
+  "modelo": "Apriori (Reglas de Asociación)",
+  "dataset": {
+    "total_compras": 209,
+    "compras_con_multiples_juegos": 114,
+    "promedio_juegos_por_compra": 1.55,
+    "compras_train": 167,
+    "compras_test": 42,
+    "total_videojuegos": 31
+  },
+  "hiperparametros_optimos": {
+    "min_support": 0.01,
+    "min_confidence": 0.35,
+    "reglas_encontradas": 5,
+    "lift_promedio": 7.7279,
+    "confianza_promedio": 0.4733
+  },
+  "busqueda_hiperparametros": [
+    {
+      "min_support": 0.006,
+      "min_confidence": 0.15,
+      "reglas_encontradas": 44,
+      "lift_promedio": 4.7028,
+      "confianza_promedio": 0.2583
+    },
+    {
+      "min_support": 0.006,
+      "min_confidence": 0.2,
+      "reglas_encontradas": 33,
+      "lift_promedio": 4.8348,
+      "confianza_promedio": 0.2863
+    },
+    {
+      "min_support": 0.006,
+      "min_confidence": 0.25,
+      "reglas_encontradas": 23,
+      "lift_promedio": 5.0933,
+      "confianza_promedio": 0.3173
+    },
+    {
+      "min_support": 0.006,
+      "min_confidence": 0.35,
+      "reglas_encontradas": 5,
+      "lift_promedio": 7.7279,
+      "confianza_promedio": 0.4733
+    },
+    {
+      "min_support": 0.006,
+      "min_confidence": 0.45,
+      "reglas_encontradas": 2,
+      "lift_promedio": 9.6995,
+      "confianza_promedio": 0.5833
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.15,
+      "reglas_encontradas": 44,
+      "lift_promedio": 4.7028,
+      "confianza_promedio": 0.2583
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.2,
+      "reglas_encontradas": 33,
+      "lift_promedio": 4.8348,
+      "confianza_promedio": 0.2863
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.25,
+      "reglas_encontradas": 23,
+      "lift_promedio": 5.0933,
+      "confianza_promedio": 0.3173
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.35,
+      "reglas_encontradas": 5,
+      "lift_promedio": 7.7279,
+      "confianza_promedio": 0.4733
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.45,
+      "reglas_encontradas": 2,
+      "lift_promedio": 9.6995,
+      "confianza_promedio": 0.5833
+    },
+    {
+      "min_support": 0.012,
+      "min_confidence": 0.15,
+      "reglas_encontradas": 14,
+      "lift_promedio": 4.7197,
+      "confianza_promedio": 0.2883
+    },
+    {
+      "min_support": 0.012,
+      "min_confidence": 0.2,
+      "reglas_encontradas": 14,
+      "lift_promedio": 4.7197,
+      "confianza_promedio": 0.2883
+    },
+    {
+      "min_support": 0.012,
+      "min_confidence": 0.25,
+      "reglas_encontradas": 12,
+      "lift_promedio": 4.9467,
+      "confianza_promedio": 0.2979
+    },
+    {
+      "min_support": 0.012,
+      "min_confidence": 0.35,
+      "reglas_encontradas": 1,
+      "lift_promedio": 9.2778,
+      "confianza_promedio": 0.5
+    },
+    {
+      "min_support": 0.012,
+      "min_confidence": 0.45,
+      "reglas_encontradas": 1,
+      "lift_promedio": 9.2778,
+      "confianza_promedio": 0.5
+    },
+    {
+      "min_support": 0.015,
+      "min_confidence": 0.15,
+      "reglas_encontradas": 14,
+      "lift_promedio": 4.7197,
+      "confianza_promedio": 0.2883
+    },
+    {
+      "min_support": 0.015,
+      "min_confidence": 0.2,
+      "reglas_encontradas": 14,
+      "lift_promedio": 4.7197,
+      "confianza_promedio": 0.2883
+    },
+    {
+      "min_support": 0.015,
+      "min_confidence": 0.25,
+      "reglas_encontradas": 12,
+      "lift_promedio": 4.9467,
+      "confianza_promedio": 0.2979
+    },
+    {
+      "min_support": 0.015,
+      "min_confidence": 0.35,
+      "reglas_encontradas": 1,
+      "lift_promedio": 9.2778,
+      "confianza_promedio": 0.5
+    },
+    {
+      "min_support": 0.015,
+      "min_confidence": 0.45,
+      "reglas_encontradas": 1,
+      "lift_promedio": 9.2778,
+      "confianza_promedio": 0.5
+    }
+  ],
+  "resumen_metricas": {
+    "total_reglas": 5,
+    "lift_maximo": 10.1212,
+    "lift_promedio": 7.7279,
+    "confianza_promedio": 0.4733,
+    "reglas_confirmadas_en_test": 1
+  },
+  "top_juegos_frecuentes": [
+    {
+      "id_juego": 1,
+      "nombre": "Cyberpunk 2077",
+      "soporte": 0.0766,
+      "porcentaje_compras": 7.7
+    },
+    {
+      "id_juego": 24,
+      "nombre": "XCOM 2",
+      "soporte": 0.0766,
+      "porcentaje_compras": 7.7
+    },
+    {
+      "id_juego": 22,
+      "nombre": "F1 24",
+      "soporte": 0.0766,
+      "porcentaje_compras": 7.7
+    },
+    {
+      "id_juego": 17,
+      "nombre": "Grand Theft Auto V",
+      "soporte": 0.0718,
+      "porcentaje_compras": 7.2
+    },
+    {
+      "id_juego": 19,
+      "nombre": "Final Fantasy VII Rebirth",
+      "soporte": 0.0718,
+      "porcentaje_compras": 7.2
+    }
+  ],
+  "reglas": [
+    {
+      "antecedentes_ids": [
+        27
+      ],
+      "consecuentes_ids": [
+        10
+      ],
+      "antecedentes": [
+        "Apex Legends"
+      ],
+      "consecuentes": [
+        "Forza Horizon 5"
+      ],
+      "soporte_train": 0.012,
+      "confianza_train": 0.6667,
+      "lift_train": 10.1212,
+      "leverage": 0.0108,
+      "conviccion": 2.8024,
+      "soporte_test": 0.0,
+      "confianza_test": 0.0,
+      "lift_test": 0.0,
+      "accion_recomendada": "Crear Bundle VIP (-15%): Apex Legends con Forza Horizon 5"
+    },
+    {
+      "antecedentes_ids": [
+        12
+      ],
+      "consecuentes_ids": [
+        7
+      ],
+      "antecedentes": [
+        "Marvel's Spider-Man Remastered"
+      ],
+      "consecuentes": [
+        "Resident Evil 4"
+      ],
+      "soporte_train": 0.018,
+      "confianza_train": 0.5,
+      "lift_train": 9.2778,
+      "leverage": 0.016,
+      "conviccion": 1.8922,
+      "soporte_test": 0.0,
+      "confianza_test": 0.0,
+      "lift_test": 0.0,
+      "accion_recomendada": "Crear Bundle VIP (-15%): Marvel's Spider-Man Remastered con Resident Evil 4"
+    },
+    {
+      "antecedentes_ids": [
+        21
+      ],
+      "consecuentes_ids": [
+        7
+      ],
+      "antecedentes": [
+        "The Outlast Trials"
+      ],
+      "consecuentes": [
+        "Resident Evil 4"
+      ],
+      "soporte_train": 0.012,
+      "confianza_train": 0.4,
+      "lift_train": 7.4222,
+      "leverage": 0.0104,
+      "conviccion": 1.5768,
+      "soporte_test": 0.0,
+      "confianza_test": 0.0,
+      "lift_test": 0.0,
+      "accion_recomendada": "Crear Bundle VIP (-15%): The Outlast Trials con Resident Evil 4"
+    },
+    {
+      "antecedentes_ids": [
+        9
+      ],
+      "consecuentes_ids": [
+        22
+      ],
+      "antecedentes": [
+        "EA SPORTS FC 25"
+      ],
+      "consecuentes": [
+        "F1 24"
+      ],
+      "soporte_train": 0.012,
+      "confianza_train": 0.4,
+      "lift_train": 6.68,
+      "leverage": 0.0102,
+      "conviccion": 1.5669,
+      "soporte_test": 0.0476,
+      "confianza_test": 0.4,
+      "lift_test": 2.8,
+      "accion_recomendada": "Crear Bundle VIP (-15%): EA SPORTS FC 25 con F1 24"
+    },
+    {
+      "antecedentes_ids": [
+        14
+      ],
+      "consecuentes_ids": [
+        24
+      ],
+      "antecedentes": [
+        "Stardew Valley"
+      ],
+      "consecuentes": [
+        "XCOM 2"
+      ],
+      "soporte_train": 0.012,
+      "confianza_train": 0.4,
+      "lift_train": 5.1385,
+      "leverage": 0.0096,
+      "conviccion": 1.5369,
+      "soporte_test": 0.0,
+      "confianza_test": 0.0,
+      "lift_test": 0.0,
+      "accion_recomendada": "Crear Bundle VIP (-15%): Stardew Valley con XCOM 2"
+    }
+  ]
+}

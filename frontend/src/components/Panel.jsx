@@ -9,7 +9,7 @@ export function Panel({ title, empty, emptyText, children, className = '' }) {
 }
 
 // Barras horizontales simples para listas [{ label, value }]
-export function BarList({ items }) {
+export function BarList({ items, suffix = '' }) {
   const max = Math.max(...items.map((i) => Number(i.value) || 0), 1)
   return (
     <ul className="bar-list">
@@ -19,7 +19,10 @@ export function BarList({ items }) {
           <div className="bar">
             <div style={{ width: `${((Number(i.value) || 0) / max) * 100}%` }} />
           </div>
-          <strong>{i.value}</strong>
+          <strong>
+            {i.value}
+            {suffix}
+          </strong>
         </li>
       ))}
     </ul>

@@ -8,7 +8,7 @@ import GameCard from '../components/GameCard'
 
 const gamesApi = crudApi(entities.games)
 
-// view="all" muestra todo; view="foryou" solo las recomendaciones.
+// view="all" muestra solo el catálogo; view="foryou" muestra las recomendaciones.
 export default function Store({ view = 'all' }) {
   const [games, setGames] = useState([])
   const [rec, setRec] = useState({ reasons: [], items: [] })
@@ -16,11 +16,16 @@ export default function Store({ view = 'all' }) {
   const [error, setError] = useState('')
   const [params] = useSearchParams()
   const q = (params.get('q') || '').toLowerCase()
+  const isForYou = view === 'foryou'
 
   useEffect(() => {
-    gamesApi.list().then(setGames).catch((e) => setError(e.message))
-    getRecommendations().then(setRec).catch((e) => setError(e.message))
-  }, [])
+    setError('')
+    if (isForYou) {
+      getRecommendations().then(setRec).catch((e) => setError(e.message))
+    } else {
+      gamesApi.list().then(setGames).catch((e) => setError(e.message))
+    }
+  }, [isForYou])
 
   const genres = ['Todos', ...new Set(games.map((g) => g.genre))]
   const catalog = games.filter(
@@ -35,46 +40,50 @@ export default function Store({ view = 'all' }) {
     <>
       {error && <p className="alert alert-error">{error}</p>}
 
-      {featured && !q && (
-        <section className="hero">
-          <div className="panel hero-text">
-            <span className="badge badge-self">Recomendado para ti</span>
-            <h1>{featured.title}</h1>
-            <p>Te lo sugerimos porque tu historial se parece al de jugadores que eligieron títulos similares.</p>
-            <strong className="price">{money(featured.price)}</strong>
-          </div>
-          <div className="hero-art cover cover-0" aria-hidden="true" />
-        </section>
+      {isForYou && (
+        <>
+          {featured && !q && (
+            <section className="hero">
+              <div className="panel hero-text">
+                <span className="badge badge-self">Recomendado para ti</span>
+                <h1>{featured.title}</h1>
+                <p>Te lo sugerimos porque tu historial se parece al de jugadores que eligieron títulos similares.</p>
+                <strong className="price">{money(featured.price)}</strong>
+              </div>
+              <div className="hero-art cover cover-0" aria-hidden="true" />
+            </section>
+          )}
+
+          {rec.reasons.length > 0 && !q && (
+            <section className="panel reasons">
+              <h2>¿Por qué estas recomendaciones?</h2>
+              <div className="pills">
+                {rec.reasons.map((r) => (
+                  <span key={r} className="pill">
+                    {r}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className="block">
+            <h2>Basado en tus compras</h2>
+            {recs.length === 0 ? (
+              <p className="hint">Aún no hay recomendaciones.</p>
+            ) : (
+              <div className="grid-cards">
+                {recs.map((g) => (
+                  <GameCard key={g.id} game={g} match={g.match} />
+                ))}
+              </div>
+            )}
+          </section>
+        </>
       )}
 
-      {rec.reasons.length > 0 && !q && (
-        <section className="panel reasons">
-          <h2>¿Por qué estas recomendaciones?</h2>
-          <div className="pills">
-            {rec.reasons.map((r) => (
-              <span key={r} className="pill">
-                {r}
-              </span>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section className="block">
-        <h2>Basado en tus compras</h2>
-        {recs.length === 0 ? (
-          <p className="hint">Aún no hay recomendaciones.</p>
-        ) : (
-          <div className="grid-cards">
-            {recs.map((g) => (
-              <GameCard key={g.id} game={g} match={g.match} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      {view === 'all' && (
-        <section className="block">
+      {!isForYou && (
+        <section className="block" style={{ marginTop: 0 }}>
           <h2>Catálogo</h2>
           <div className="pills" role="group" aria-label="Filtrar por género">
             {genres.map((g) => (
