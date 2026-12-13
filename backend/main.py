@@ -638,6 +638,12 @@ def get_game_options():
             """)
             return cur.fetchall()
 
+# -------------------- MINERÍA DE DATOS: K-MEANS --------------------
+from ml.modelo_kmeans import ejecutar_segmentacion
+
+@app.get("/api/ml/segmentacion-usuarios")
+def get_segmentacion_usuarios(k: Optional[int] = None):
+    return ejecutar_segmentacion(k_fijo=k)
 
 # -------------------- TIENDA Y DASHBOARD --------------------
 @app.get("/api/recommendations")
